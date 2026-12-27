@@ -22,12 +22,10 @@ global using PatientDoctor.Application.Contracts.Persistance.IIdentityRepository
 global using PatientDoctor.Application.Contracts.Persistance.IMedicine;
 global using PatientDoctor.Application.Contracts.Persistance.IMedicineType;
 global using PatientDoctor.Application.Contracts.Persistance.IPatientCheckUpHistroy;
-global using PatientDoctor.Application.Contracts.Persistance.IReminderServices;
 global using PatientDoctor.Application.Contracts.Persistance.IReports;
 global using PatientDoctor.Application.Contracts.Persistance.ISecurity;
 global using PatientDoctor.Application.Contracts.Persistance.ISmsRepository;
 global using PatientDoctor.Application.Contracts.Persistance.Patient;
-global using PatientDoctor.Application.Contracts.Persistance.ReminderService;
 global using PatientDoctor.Application.Contracts.Security;
 global using PatientDoctor.Application.Features.Email;
 global using PatientDoctor.Application.Helpers;

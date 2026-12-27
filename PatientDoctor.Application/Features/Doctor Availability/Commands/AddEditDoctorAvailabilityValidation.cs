@@ -22,17 +22,21 @@ public class AddEditDoctorAvailabilityValidation : AbstractValidator<AddEditDoct
 
 public class DoctorTimeSlotValidator : AbstractValidator<DoctorTimeSlot>
 {
+    // The admin panel's <input type="time"> sends 24-hour "HH:mm" (the repository stores it as-is);
+    // the original 12-hour "hh:mm AM/PM" form is still accepted.
+    private const string TimePattern = @"^(([01]?[0-9]|2[0-3]):[0-5][0-9]|(0?[1-9]|1[0-2]):[0-5][0-9] ?[APap][Mm])$";
+
     public DoctorTimeSlotValidator()
     {
         RuleFor(x => x.StartTime)
             .NotEmpty().WithMessage("Start time is required.")
-            .Matches(@"^(0[1-9]|1[0-2]):[0-5][0-9] [APap][Mm]$")
-            .WithMessage("Start time must be in the format 'hh:mm AM/PM'.");
+            .Matches(TimePattern)
+            .WithMessage("Start time must be in the format 'HH:mm' or 'hh:mm AM/PM'.");
 
         RuleFor(x => x.EndTime)
             .NotEmpty().WithMessage("End time is required.")
-            .Matches(@"^(0[1-9]|1[0-2]):[0-5][0-9] [APap][Mm]$")
-            .WithMessage("End time must be in the format 'hh:mm AM/PM'.");
+            .Matches(TimePattern)
+            .WithMessage("End time must be in the format 'HH:mm' or 'hh:mm AM/PM'.");
 
         RuleFor(x => x)
             .Must(slot => IsValidTimeRange(slot.StartTime, slot.EndTime))

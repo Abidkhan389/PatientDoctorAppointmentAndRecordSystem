@@ -75,14 +75,47 @@ public class CustomExceptionHandlerTests
     }
 
     [Fact]
-    public async Task Exception_is_saved_to_database_logger_with_status_code()
+    public async Task Server_error_is_saved_to_database_logger_with_status_code()
     {
         var (handler, dbLogger) = TestHelpers.CreateHandler();
-        var ex = new UnauthorizedExceptionDto("no");
+        var ex = new InvalidOperationException("boom");
 
         await TestHelpers.RunAsync(handler, ex);
 
-        await dbLogger.Received(1).LogAsync(Arg.Any<Microsoft.AspNetCore.Http.HttpContext>(), ex, 401);
+        await dbLogger.Received(1).LogAsync(Arg.Any<Microsoft.AspNetCore.Http.HttpContext>(), ex, 500);
+    }
+
+    [Theory]
+    [MemberData(nameof(ClientErrors))]
+    public async Task Client_errors_are_not_saved_to_the_database_log(Exception ex, int expectedStatus)
+    {
+        var (handler, dbLogger) = TestHelpers.CreateHandler();
+
+        var result = await TestHelpers.RunAsync(handler, ex);
+
+        result.StatusCode.Should().Be(expectedStatus);
+        await dbLogger.DidNotReceiveWithAnyArgs().LogAsync(default!, default!, default);
+    }
+
+    public static IEnumerable<object[]> ClientErrors => new[]
+    {
+        new object[] { new UnauthorizedExceptionDto("no"), 401 },
+        new object[] { new NotFoundException("missing"), 404 },
+        new object[] { new BadRequestException("bad"), 400 },
+        new object[] { new BusinessException("rule"), 400 },
+    };
+
+    [Fact]
+    public async Task Failing_database_logger_does_not_hide_the_real_error_response()
+    {
+        var (handler, dbLogger) = TestHelpers.CreateHandler();
+        dbLogger.LogAsync(default!, default!, default).ReturnsForAnyArgs(Task.FromException(new InvalidOperationException("DB is down")));
+
+        var result = await TestHelpers.RunAsync(handler, new InvalidOperationException("original failure"));
+
+        result.Handled.Should().BeTrue();
+        result.StatusCode.Should().Be(500);
+        result.Body.GetProperty("detail").GetString().Should().Contain("original failure");
     }
 
     [Fact]

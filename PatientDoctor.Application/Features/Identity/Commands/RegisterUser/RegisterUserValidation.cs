@@ -23,8 +23,9 @@ namespace PatientDoctor.Application.Features.Identity.Commands.RegisterUser
                 .MaximumLength(60).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
                 .MinimumLength(4).WithMessage("{PropertyName} must be at least {MinLength} characters")
                 .Matches(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$")
-                .WithMessage("{PropertyName} must contain at least one lowercase letter, one uppercase letter, one digit, and one special character.");
-
+                .WithMessage("{PropertyName} must contain at least one lowercase letter, one uppercase letter, one digit, and one special character.")
+                // The admin panel disables the password field on edit, so only validate it when creating a user (no Id).
+                .When(c => string.IsNullOrEmpty(c.Id));
             RuleFor(c => c.RoleId)
                 .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
@@ -41,7 +42,7 @@ namespace PatientDoctor.Application.Features.Identity.Commands.RegisterUser
             RuleFor(c => c.Cnic)
                 .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
-                .Length(13).WithMessage("{PropertyName} must be exactly {MaxLength} characters.");
+                .Matches(@"^\d{5}-?\d{7}-?\d$").WithMessage("{PropertyName} must be 13 digits (dashes allowed, e.g. 35201-1234567-1).");
 
             RuleFor(c => c.MobileNumber)
                 .NotEmpty().WithMessage("{PropertyName} is Required")

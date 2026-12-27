@@ -36,9 +36,9 @@ public class GoogleLoginTests
         google.ValidateAsync(Arg.Any<string>()).Returns((Google.Apis.Auth.GoogleJsonWebSignature.Payload?)null);
         var handler = new GoogleLoginCommandHandler(Substitute.For<IIdentityRepository>(), google);
 
-        var act = () => handler.Handle(new GoogleLoginCommand { IdToken = "x" }, CancellationToken.None);
+        var act = () => handler.Handle(new GoogleLoginCommand { IdToken = "SECRET-TOKEN-VALUE" }, CancellationToken.None);
 
-        await act.Should().ThrowAsync<UnauthorizedExceptionDto>();
+        await act.Should().ThrowAsync<UnauthorizedExceptionDto>().Where(e => !e.Message.Contains("SECRET-TOKEN-VALUE"));
     }
 
     [Fact]
@@ -53,9 +53,9 @@ public class GoogleLoginTests
         repo.GoogleLoginAsync("a@b.com", "A", "sub", Arg.Any<CancellationToken>()).Returns(empty);
         var handler = new GoogleLoginCommandHandler(repo, google);
 
-        var act = () => handler.Handle(new GoogleLoginCommand { IdToken = "x" }, CancellationToken.None);
+        var act = () => handler.Handle(new GoogleLoginCommand { IdToken = "SECRET-TOKEN-VALUE" }, CancellationToken.None);
 
-        await act.Should().ThrowAsync<NotFoundException>();
+        await act.Should().ThrowAsync<NotFoundException>().Where(e => !e.Message.Contains("SECRET-TOKEN-VALUE"));
     }
 
     [Fact] // bug 3 + 4 end to end: invalid token => HTTP 401 (was 500)

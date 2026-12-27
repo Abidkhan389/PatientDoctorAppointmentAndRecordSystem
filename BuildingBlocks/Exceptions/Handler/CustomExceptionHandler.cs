@@ -36,16 +36,32 @@ public sealed class CustomExceptionHandler : IExceptionHandler
 
         var (statusCode, title, detail, errors) = MapException(exception);
 
-        // Log to console / file / app insights
-        _logger.LogError(exception,
-            "Unhandled exception occurred. TraceId: {TraceId}",
-            context.TraceIdentifier);
+        // Only server faults (5xx) are errors worth a stack trace and a database row.
+        // Client faults (400/401/404 ...) are expected traffic: log them as warnings only.
+        if (statusCode >= StatusCodes.Status500InternalServerError)
+        {
+            _logger.LogError(exception,
+                "Unhandled exception occurred. TraceId: {TraceId}",
+                context.TraceIdentifier);
 
-        // Log to database
-        await _exceptionLogger.LogAsync(
-            context,
-            exception,
-            statusCode);
+            // A failing log store (e.g. DB down) must never hide the real response from the client.
+            try
+            {
+                await _exceptionLogger.LogAsync(context, exception, statusCode);
+            }
+            catch (Exception logEx)
+            {
+                _logger.LogError(logEx,
+                    "Failed to save exception to the database. TraceId: {TraceId}",
+                    context.TraceIdentifier);
+            }
+        }
+        else
+        {
+            _logger.LogWarning(
+                "Request failed with {StatusCode} {ExceptionType}: {Message}. TraceId: {TraceId}",
+                statusCode, exception.GetType().Name, exception.Message, context.TraceIdentifier);
+        }
 
         // Decide message for client (dev vs prod)
         var clientDetail = _env.IsDevelopment()

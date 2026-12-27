@@ -97,7 +97,6 @@
             services.AddScoped<IDoctorHolidayRepository, DoctorHolidayRepository>();
             services.AddScoped<IPatientAppointmentSmsRepository, PatientAppointmentSmsRepository>();
             
-            services.AddScoped<IReminderService, ReminderService>();
             services.AddScoped<IReports, ReportsRepository>();
 
             services.AddScoped<ReminderScheduler>();

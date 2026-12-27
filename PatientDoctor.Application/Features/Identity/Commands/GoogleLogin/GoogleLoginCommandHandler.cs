@@ -13,7 +13,7 @@ public class GoogleLoginCommandHandler : IRequestHandler<GoogleLoginCommand, IRe
     {
         var payload = await _googleTokenValidator.ValidateAsync(command.IdToken);
         if (payload == null) {
-            throw new UnauthorizedExceptionDto($"Google Login With {command.IdToken} Invalid");
+            throw new UnauthorizedExceptionDto("Google login failed: the Google token is invalid or expired.");
         }
         // 2. Extract Google data
         var email = payload.Email;
@@ -21,7 +21,7 @@ public class GoogleLoginCommandHandler : IRequestHandler<GoogleLoginCommand, IRe
         var providerKey = payload.Subject;
         var googleLoginResult = await _identityRepository.GoogleLoginAsync(email,name, providerKey, cancellationToken);
         if (googleLoginResult.Data == null)
-            throw new NotFoundException($"User with Id {command.IdToken} not found.");
+            throw new NotFoundException("No account is registered for this Google user.");
         return googleLoginResult;
     }
 }

@@ -35,7 +35,7 @@ namespace PatientDoctor.Application.Features.Patient.Commands.AddEditPatient;
                 .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters long.");
             RuleFor(c => c.Cnic)
                 .NotEmpty().WithMessage("{PropertyName} is required.")
-                .Length(13).WithMessage("{PropertyName} must be exactly {MaxLength} characters long.");
+                .Matches(@"^\d{5}-?\d{7}-?\d$").WithMessage("{PropertyName} must be 13 digits (dashes allowed, e.g. 35201-1234567-1).");
 
         }
     }

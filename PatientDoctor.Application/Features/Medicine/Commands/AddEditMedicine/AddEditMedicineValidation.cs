@@ -15,11 +15,9 @@ namespace PatientDoctor.Application.Features.Medicine.Commands.AddEditMedicine
                .NotEmpty().WithMessage("{PropertyName} is required.")
                .MaximumLength(30).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
                .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters long.");
-            RuleFor(x => x.StartingDate).NotEmpty().WithMessage("Starting date is required.")
-                                         .Must(BeAValidDate).WithMessage("Starting date must be a valid date.");
-            RuleFor(x => x.ExpiryDate).NotEmpty().WithMessage("Expiry date is required.")
-                                        .Must(BeAValidDate).WithMessage("Expiry date must be a valid date.")
-                                        .GreaterThan(x => x.StartingDate).WithMessage("Expiry date must be after the starting date.");
+            RuleFor(x => x.StartingDate).Must(BeAValidDate).WithMessage("Starting date must be a valid date.").When(x => x.StartingDate != default);
+            RuleFor(x => x.ExpiryDate).GreaterThan(x => x.StartingDate).WithMessage("Expiry date must be after the starting date.").When(x => x.StartingDate != default);
+            RuleFor(x => x.ExpiryDate).Cascade(CascadeMode.Stop).NotEmpty().WithMessage("Expiry date is required.").Must(BeAValidDate).WithMessage("Expiry date must be a valid date.");
         }
         private bool BeAValidDate(DateTime date)
         {

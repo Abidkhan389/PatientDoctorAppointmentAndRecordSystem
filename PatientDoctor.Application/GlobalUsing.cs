@@ -50,7 +50,6 @@ global using PatientDoctor.Application.Features.Patient.Quries.GetPatientDetailF
 global using PatientDoctor.Application.Features.Reports.Quries.GetCheckedPatientHistoryByDoctor;
 global using PatientDoctor.Application.Helpers.AppointmentSms;
 global using PatientDoctor.Application.Contracts.Persistance.IEmail;
-global using PatientDoctor.Application.Contracts.Persistance.IReminderServices;
 global using MediatR;
 global using FluentValidation;
 global using PatientDoctor.Application.Contracts.Persistance.IAdministratorRepository;

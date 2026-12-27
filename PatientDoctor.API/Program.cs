@@ -84,30 +84,23 @@ app.UseExceptionHandler(); //user here built-in exception handler
 app.UseHangfireDashboard();
 app.MapControllers()
    .RequireRateLimiting("global"); // default for all
-// Use Hangfire Server to start processing jobs in the background
-app.UseHangfireServer();
+// NOTE: the Hangfire server is already started by services.AddHangfireServer() (Infrastructure registration).
+// Calling app.UseHangfireServer() as well would start a second, duplicate server.
 
-// Run reminder job once at application start
-using (var scope = app.Services.CreateScope())
+// Daily recurring job: finds appointments 2 days away and queues one SMS reminder job for each.
+// A scheduler problem (e.g. job database down) must not stop the API from starting.
+try
 {
-    var scheduler = scope.ServiceProvider.GetRequiredService<ReminderScheduler>();
-    scheduler.ScheduleReminders();  // This will execute when the app starts
+    app.Services.GetRequiredService<IRecurringJobManager>().AddOrUpdate<ReminderScheduler>(
+        "daily-appointment-reminders",
+        scheduler => scheduler.ScheduleReminders(),
+        "0 9 * * *", // every day at 09:00 Pakistan time
+        new RecurringJobOptions { TimeZone = ReminderScheduler.PakistanTimeZone });
 }
-
-// Schedule the recurring job for 11:44 AM daily (you can modify the cron expression if needed)
-//RecurringJob.AddOrUpdate<ReminderSchedulerJob>(
-//    "daily-reminder-scheduler",
-//    job => job.Execute(),  // Execute method from ReminderSchedulerJob
-//    "01 12 * * *",  // Cron expression for 11:44 AM every day (modify if needed)
-//    TimeZoneInfo.FindSystemTimeZoneById("Pakistan Standard Time")  // Ensure time zone is correct
-//);
-
-//RecurringJob.AddOrUpdate<ReminderScheduler>(
-//    "daily-reminder-scheduler",
-//    scheduler => scheduler.ScheduleReminders(),  // Make sure this is calling the correct method
-//    "17 12 * * *",  // Cron expression for 11:44 AM daily
-//    TimeZoneInfo.FindSystemTimeZoneById("Pakistan Standard Time")
-//);
+catch (Exception ex)
+{
+    app.Logger.LogError(ex, "Could not register the daily reminder job. Reminders will not run until this is fixed.");
+}
 
 app.Run();
 

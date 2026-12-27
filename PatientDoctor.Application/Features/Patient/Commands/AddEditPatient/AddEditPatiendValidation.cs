@@ -5,37 +5,37 @@ namespace PatientDoctor.Application.Features.Patient.Commands.AddEditPatient;
         public AddEditPatiendValidation()
         {
             RuleFor(c => c.FirstName)
-                .NotEmpty().WithMessage("{FirstName} is required.")
-                .MaximumLength(30).WithMessage("{FirstName} must not exceed 30 characters.")
-                .MinimumLength(3).WithMessage("{FirstName} must be at least 3 characters long.");
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .MaximumLength(30).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+                .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters long.");
 
             RuleFor(c => c.LastName)
-                .NotEmpty().WithMessage("{LastName} is required.")
-                .MaximumLength(30).WithMessage("{LastName} must not exceed 30 characters.")
-                .MinimumLength(3).WithMessage("{LastName} must be at least 3 characters long.");
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .MaximumLength(30).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+                .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters long.");
 
             RuleFor(c => c.Gender)
-                .NotEmpty().WithMessage("{Gender} is required.")
-                .MaximumLength(6).WithMessage("{FirstName} must not exceed 30 characters.")
-                .MinimumLength(6).WithMessage("{FirstName} must be at least 3 characters long.");
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .Must(g => g is "Male" or "Female" or "Other")
+                .WithMessage("{PropertyName} must be Male, Female or Other.");
 
             RuleFor(c => c.DoctorId)
-                .NotEmpty().WithMessage("{DoctoerId} is required.");
+                .NotEmpty().WithMessage("{PropertyName} is required.");
 
             RuleFor(c => c.Age)
-                .NotEmpty().WithMessage("{Age} is required.");
+                .NotEmpty().WithMessage("{PropertyName} is required.");
 
             RuleFor(c => c.PhoneNumber)
-                .NotEmpty().WithMessage("{PhoneNumber} is required.")
-                .Length(11).WithMessage("{PhoneNumber} must be exactly 11 characters long.");
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .Length(11).WithMessage("{PropertyName} must be exactly {MaxLength} characters long.");
 
             RuleFor(c => c.City)
-                .NotEmpty().WithMessage("{City} is required.")
-                 .MaximumLength(50).WithMessage("{FirstName} must not exceed 30 characters.")
-                .MinimumLength(3).WithMessage("{FirstName} must be at least 3 characters long.");
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                 .MaximumLength(50).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+                .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters long.");
             RuleFor(c => c.Cnic)
-                .NotEmpty().WithMessage("{Cnic} is required.")
-                .Length(13).WithMessage("{Cnic} must be exactly 13 characters long.");
+                .NotEmpty().WithMessage("{PropertyName} is required.")
+                .Length(13).WithMessage("{PropertyName} must be exactly {MaxLength} characters long.");
 
         }
     }

@@ -6,53 +6,53 @@ namespace PatientDoctor.Application.Features.Identity.Commands.RegisterUser
         public RegisterUserValidation()
         {
             RuleFor(c => c.FirstName)
-                .NotEmpty().WithMessage("{FirstName} is Required.")
+                .NotEmpty().WithMessage("{PropertyName} is Required.")
                 .NotNull()
-                .MaximumLength(30).WithMessage("{FirstName} must not exceed 30 characters.")
-                .MinimumLength(3).WithMessage("{FirstName} must be greater than 3 characters");
+                .MaximumLength(30).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+                .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters");
 
             RuleFor(c => c.LastName)
-                .NotEmpty().WithMessage("{LastName} is Required")
+                .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
-                .MaximumLength(30).WithMessage("{LastName} must not exceed 30 characters.")
-                .MinimumLength(3).WithMessage("{LastName} must be greater than 3 characters");
+                .MaximumLength(30).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+                .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters");
 
             RuleFor(c => c.Password)
-                .NotEmpty().WithMessage("{Password} is Required")
+                .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
-                .MaximumLength(60).WithMessage("{Password} must not exceed 60 characters.")
-                .MinimumLength(4).WithMessage("{Password} must be greater than 4 characters")
+                .MaximumLength(60).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+                .MinimumLength(4).WithMessage("{PropertyName} must be at least {MinLength} characters")
                 .Matches(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$")
-                .WithMessage("{Password} must contain at least one lowercase letter, one uppercase letter, one digit, and one special character.");
+                .WithMessage("{PropertyName} must contain at least one lowercase letter, one uppercase letter, one digit, and one special character.");
 
             RuleFor(c => c.RoleId)
-                .NotEmpty().WithMessage("{RoleId} is Required")
+                .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
-                .WithMessage("{RoleId} must contain at least one role.");
+                .WithMessage("{PropertyName} must contain at least one role.");
 
             //RuleFor(c => c.Email)
-            //    .NotEmpty().WithMessage("{Email} is Required")
+            //    .NotEmpty().WithMessage("{PropertyName} is Required")
             //    .NotNull()
-            //    .MaximumLength(100).WithMessage("{Email} must not exceed 100 characters.")
-            //    .MinimumLength(10).WithMessage("{Email} must be greater than 10 characters.")
+            //    .MaximumLength(100).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+            //    .MinimumLength(10).WithMessage("{PropertyName} must be at least {MinLength} characters.")
             //    .Matches(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$")
-            //    .WithMessage("{Email} is not in a valid email format.");
+            //    .WithMessage("{PropertyName} is not in a valid email format.");
 
             RuleFor(c => c.Cnic)
-                .NotEmpty().WithMessage("{Cnic} is Required")
+                .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
-                .Length(13).WithMessage("{Cnic} must be exactly 13 characters.");
+                .Length(13).WithMessage("{PropertyName} must be exactly {MaxLength} characters.");
 
             RuleFor(c => c.MobileNumber)
-                .NotEmpty().WithMessage("{MobileNumber} is Required")
+                .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
-                .Length(11).WithMessage("{MobileNumber} must be exactly 11 characters.");
+                .Length(11).WithMessage("{PropertyName} must be exactly {MaxLength} characters.");
 
             RuleFor(c => c.City)
-                .NotEmpty().WithMessage("{City} is Required")
+                .NotEmpty().WithMessage("{PropertyName} is Required")
                 .NotNull()
-                .MaximumLength(50).WithMessage("{City} must not exceed 50 characters.")
-                .MinimumLength(3).WithMessage("{City} must be greater than 3 characters.");
+                .MaximumLength(50).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+                .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters.");
             // DoctorId (string) — optional, but must be valid if provided
             RuleFor(x => x.DoctorId)
                 .Must(x => string.IsNullOrWhiteSpace(x) == false)

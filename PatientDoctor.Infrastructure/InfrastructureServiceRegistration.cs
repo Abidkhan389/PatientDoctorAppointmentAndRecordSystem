@@ -12,6 +12,9 @@
                     sqlOptions => sqlOptions.MigrationsAssembly("PatientDoctor.Migrations")
                 );
             });
+            // Hangfire cannot create its own database - make sure it exists before Hangfire connects.
+            HangfireDatabaseInitializer.EnsureDatabaseExists(configuration.GetConnectionString("HangfireConnection"));
+            services.AddSingleton(TimeProvider.System);
             services.AddHangfire(config =>
                 config.SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
                 .UseSimpleAssemblyNameTypeSerializer()
@@ -74,7 +77,6 @@
                 options.AddPolicy("DoctorAssistantOrDoctor", policy =>
                     policy.RequireRole(Roles.DoctorAssistant, Roles.Doctor));
             });
-            services.AddAutoMapper(Assembly.GetExecutingAssembly());
             services.AddScoped<IIdentityRepository, IdentityRepository>();
             services.AddScoped<IPatientRepository, PatientRepository>();
             services.AddScoped<IResponse, Response>();

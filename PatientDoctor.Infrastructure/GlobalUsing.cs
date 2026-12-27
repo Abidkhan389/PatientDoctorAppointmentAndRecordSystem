@@ -1,5 +1,6 @@
 ﻿global using BuildingBlocks.Models.Identity;
 global using Hangfire;
+global using PatientDoctor.Infrastructure.Utalities;
 global using Microsoft.AspNetCore.Authentication.JwtBearer;
 global using Microsoft.AspNetCore.Identity;
 global using Microsoft.EntityFrameworkCore;
@@ -58,7 +59,6 @@ global using System.Reflection;
 global using System.Security.Claims;
 global using System.Security.Cryptography;
 global using System.Text;
-global using AutoMapper;
 global using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 global using PatientDoctor.domain.Entities.Public;
 global using Microsoft.AspNetCore.Http;

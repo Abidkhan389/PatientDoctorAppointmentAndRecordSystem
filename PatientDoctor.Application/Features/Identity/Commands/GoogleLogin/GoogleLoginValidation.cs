@@ -5,8 +5,8 @@ public class GoogleLoginValidation : AbstractValidator<GoogleLoginCommand>
     public GoogleLoginValidation()
     {
         RuleFor(c => c.IdToken)
-            .NotEmpty().WithMessage("{IdToken} is Required")
-            .NotNull().WithMessage("{IdToken} is Required")
+            .NotEmpty().WithMessage("{PropertyName} is Required")
+            .NotNull().WithMessage("{PropertyName} is Required")
             .Must(x=> !string.IsNullOrWhiteSpace(x))
             .WithMessage("IdToken cannot be empty or whitespace");
     }

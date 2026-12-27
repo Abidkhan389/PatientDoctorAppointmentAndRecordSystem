@@ -12,9 +12,9 @@ namespace PatientDoctor.Application.Features.Medicine.Commands.AddEditMedicine
             RuleFor(x => x.MedicineTypeId).NotEmpty().WithMessage("Medicine type ID is required.");
             RuleFor(x => x.MedicineTypePotencyId).NotEmpty().WithMessage("Medicine type Ptency ID is required.");
             RuleFor(x => x.MedicineName)
-               .NotEmpty().WithMessage("{MedicineName} is required.")
-               .MaximumLength(30).WithMessage("{MedicineName} must not exceed 100 characters.")
-               .MinimumLength(3).WithMessage("{MedicineName} must be at least 3 characters long.");
+               .NotEmpty().WithMessage("{PropertyName} is required.")
+               .MaximumLength(30).WithMessage("{PropertyName} must not exceed {MaxLength} characters.")
+               .MinimumLength(3).WithMessage("{PropertyName} must be at least {MinLength} characters long.");
             RuleFor(x => x.StartingDate).NotEmpty().WithMessage("Starting date is required.")
                                          .Must(BeAValidDate).WithMessage("Starting date must be a valid date.");
             RuleFor(x => x.ExpiryDate).NotEmpty().WithMessage("Expiry date is required.")

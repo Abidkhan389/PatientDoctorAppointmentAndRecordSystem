@@ -10,7 +10,7 @@ namespace PatientDoctor.Application.Features.Administrator.Commands.Register;
 
             RuleFor(x => x.password)
                 .NotEmpty().WithMessage("Password is required")
-                .MinimumLength(8).WithMessage("Password must be at least 8 characters long")
+                .MinimumLength(8).WithMessage("Password must be at least {MinLength} characters long")
                 .Must(ValidPassword).WithMessage("Password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
 
             RuleFor(x => x.cpassword)

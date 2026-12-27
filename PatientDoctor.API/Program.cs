@@ -87,6 +87,11 @@ app.MapControllers()
 // NOTE: the Hangfire server is already started by services.AddHangfireServer() (Infrastructure registration).
 // Calling app.UseHangfireServer() as well would start a second, duplicate server.
 
+// Reminder SMS needs real JazzSms credentials once Reminder:SmsEnabled is on: say so at startup.
+var smsConfigProblem = ReminderSmsConfigCheck.FindProblem(app.Configuration);
+if (smsConfigProblem is not null)
+    app.Logger.LogWarning("{Problem}", smsConfigProblem);
+
 // Daily recurring job: finds appointments 2 days away and queues one SMS reminder job for each.
 // A scheduler problem (e.g. job database down) must not stop the API from starting.
 try

@@ -14,7 +14,21 @@ public class GoogleLoginRepository : IGoogleTokenValidator
         {
             Audience = new[] { _config["GoogleAuth:ClientId"] }
         };
-        return await GoogleJsonWebSignature.ValidateAsync(idToken, settings);
+        try
+        {
+            return await GoogleJsonWebSignature.ValidateAsync(idToken, settings);
+        }
+        catch (InvalidJwtException)
+        {
+            // Malformed / expired / wrong-audience token: a client error, not a server fault.
+            // The handler turns null into 401 Unauthorized.
+            return null;
+        }
+        catch (Newtonsoft.Json.JsonException)
+        {
+            // Token is not valid base64 / JSON (garbage input) - same treatment.
+            return null;
+        }
     }
 }
 

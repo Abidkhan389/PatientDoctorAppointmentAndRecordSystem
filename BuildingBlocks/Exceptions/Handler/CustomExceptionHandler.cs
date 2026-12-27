@@ -79,6 +79,21 @@ public sealed class CustomExceptionHandler : IExceptionHandler
     {
         return exception switch
         {
+            // Thrown by ValidationBehavior (FluentValidation validators)
+            FluentValidation.ValidationException ex => (
+                StatusCodes.Status400BadRequest,
+                "Validation Error",
+                "One or more validation errors occurred.",
+                ex.Errors
+                    .Select(e => new
+                    {
+                        PropertyName = e.PropertyName,
+                        ErrorMessage = e.ErrorMessage
+                    })
+                    .ToArray()
+            ),
+
+            // DataAnnotations validation
             ValidationException ex => (
                 StatusCodes.Status400BadRequest,
                 "Validation Error",
@@ -91,6 +106,20 @@ public sealed class CustomExceptionHandler : IExceptionHandler
                         ErrorMessage = ex.Message
                     }
                 }
+            ),
+
+            UnauthorizedExceptionDto ex => (
+                StatusCodes.Status401Unauthorized,
+                ex.GetType().Name,
+                ex.Message,
+                null
+            ),
+
+            BusinessException ex => (
+                StatusCodes.Status400BadRequest,
+                ex.GetType().Name,
+                ex.Message,
+                null
             ),
 
             BadRequestException ex => (

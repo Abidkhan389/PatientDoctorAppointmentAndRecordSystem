@@ -3,7 +3,6 @@ namespace PatientDoctor.Infrastructure.Repositories.Identity;
     public class IdentityRepository : IIdentityRepository
     {
         private readonly DocterPatiendDbContext _context;
-        private readonly IMapper _mapper;
         private readonly IResponse _response;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
@@ -13,14 +12,13 @@ namespace PatientDoctor.Infrastructure.Repositories.Identity;
         private readonly ICryptoService _crypto;
         private readonly IEmailRepository _emailRepository;
 
-    public IdentityRepository(DocterPatiendDbContext context, IMapper mapper,
+    public IdentityRepository(DocterPatiendDbContext context,
             IResponse response, UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager, IConfiguration configuration,
             RoleManager<IdentityRole> roleManager, ICountResponse countResp
             , ICryptoService crypto, IEmailRepository emailRepository)
         {
             this._context = context;
-            this._mapper = mapper;
             this._response = response;
             this._userManager = userManager;
             //this._hostingEnvironment = hostingEnvironment;

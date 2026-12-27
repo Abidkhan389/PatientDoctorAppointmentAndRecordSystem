@@ -74,7 +74,6 @@
                 options.AddPolicy("DoctorAssistantOrDoctor", policy =>
                     policy.RequireRole(Roles.DoctorAssistant, Roles.Doctor));
             });
-            services.AddAutoMapper(Assembly.GetExecutingAssembly());
             services.AddScoped<IIdentityRepository, IdentityRepository>();
             services.AddScoped<IPatientRepository, PatientRepository>();
             services.AddScoped<IResponse, Response>();

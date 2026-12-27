@@ -12,7 +12,7 @@ public class PatientAppointmentSmsRepository(IHttpClientFactory _httpClient, ICo
         {
             to = Model.PatientMobileNumber,
             from = senderPhoneNumber,
-            text = $"Dear Patient, your appointment with Dr. {Model.DoctorName} is confirmed on {Model.AppointmentDate.Date:dd MMM yyyy} and time is {Model.TimeSlot}."
+            text = !string.IsNullOrWhiteSpace(Model.Message) ? Model.Message : $"Dear Patient, your appointment with Dr. {Model.DoctorName} is confirmed on {Model.AppointmentDate.Date:dd MMM yyyy} and time is {Model.TimeSlot}."
         };
 
         // Create an HttpClient from the factory
